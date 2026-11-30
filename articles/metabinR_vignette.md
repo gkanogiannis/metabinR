@@ -114,11 +114,11 @@ summaries use only each read’s distance to its assigned bin:
 
 head(as.data.frame(assignments(res.AB)))
 #>   read_id AB        AB.1        AB.2
-#> 1  S0R0/2  1 0.030796454 0.005614620
-#> 2  S0R0/1  1 0.032307751 0.004981781
+#> 1  S0R0/1  1 0.032307751 0.004981781
+#> 2  S0R0/2  1 0.030796454 0.005614620
 #> 3  S0R1/1  1 0.021667648 0.009437209
-#> 4  S0R1/2  1 0.019364505 0.010336333
-#> 5  S0R2/1  1 0.013742806 0.012755650
+#> 4  S0R2/1  1 0.013742806 0.012755650
+#> 5  S0R1/2  1 0.019364505 0.010336333
 #> 6  S0R2/2  2 0.009775655 0.014416852
 knitr::kable(as.data.frame(bin_summary(res.AB)), digits = 3)
 ```
@@ -208,33 +208,33 @@ knitr::kable(as.data.frame(bin_summary(res.CB)), digits = 3)
 
 | bin | n_reads | proportion | mean_distance | median_distance |
 |:----|--------:|-----------:|--------------:|----------------:|
-| 10  |    3384 |      0.127 |      15097.20 |           14918 |
-| 2   |    1792 |      0.067 |      16181.26 |           16010 |
-| 7   |    1445 |      0.054 |      15772.54 |           15606 |
-| 6   |    3402 |      0.128 |      16064.30 |           15994 |
-| 3   |    7537 |      0.283 |      16451.62 |           16436 |
-| 8   |    1099 |      0.041 |      15880.74 |           15672 |
-| 9   |    5444 |      0.204 |      15576.49 |           15459 |
-| 1   |    1478 |      0.055 |      16153.17 |           16048 |
-| 4   |     587 |      0.022 |      15240.57 |           15032 |
-| 5   |     496 |      0.019 |      17147.27 |           17253 |
+| 7   |    5658 |      0.212 |      15473.92 |           15330 |
+| 1   |    3340 |      0.125 |      15490.53 |           15359 |
+| 4   |    1215 |      0.046 |      16968.81 |           17056 |
+| 5   |    2600 |      0.098 |      16146.33 |           16070 |
+| 10  |    2748 |      0.103 |      15582.17 |           15429 |
+| 3   |    7559 |      0.283 |      16469.36 |           16462 |
+| 6   |    1455 |      0.055 |      15801.60 |           15702 |
+| 2   |     941 |      0.035 |      15250.23 |           15006 |
+| 9   |     594 |      0.022 |      16395.37 |           16222 |
+| 8   |     554 |      0.021 |      16024.31 |           15812 |
 
 ``` r
 
 close.reads <- ambiguous_reads(res.CB, margin = 0.05)
 nrow(close.reads)
-#> [1] 29
+#> [1] 23
 knitr::kable(head(as.data.frame(close.reads)), digits = 3)
 ```
 
 | read_id   | bin | best_distance | second_distance | distance_margin |
 |:----------|:----|--------------:|----------------:|----------------:|
-| S0R1270/1 | 7   |         13824 |           13824 |               0 |
-| S0R1354/2 | 9   |         14522 |           14522 |               0 |
-| S0R1627/2 | 9   |         13950 |           13950 |               0 |
-| S0R1699/2 | 9   |         17182 |           17182 |               0 |
-| S0R1896/2 | 4   |         17188 |           17188 |               0 |
-| S0R2508/2 | 2   |         15596 |           15596 |               0 |
+| S0R255/1  | 4   |         16234 |           16234 |               0 |
+| S0R385/2  | 1   |         16226 |           16226 |               0 |
+| S0R1076/2 | 8   |         15304 |           15304 |               0 |
+| S0R1917/1 | 7   |         16592 |           16592 |               0 |
+| S0R2425/2 | 2   |         19698 |           19698 |               0 |
+| S0R2759/1 | 1   |         14194 |           14194 |               0 |
 
 Evaluate by genome of origin. Best-bin recovery is the fraction of an
 origin’s reads found in its single largest bin; it is not genome
@@ -250,16 +250,16 @@ knitr::kable(as.data.frame(eval.CB$per_origin), digits = 3)
 
 | origin     | n_reads | dominant_bin | recovered_reads | best_bin_recovery |
 |:-----------|--------:|:-------------|----------------:|------------------:|
-| Genome15.0 |   14190 | 9            |            3864 |             0.272 |
-| Genome3.0  |    5886 | 9            |            1424 |             0.242 |
-| Genome2.0  |     538 | 3            |             222 |             0.413 |
-| Genome12.0 |    3782 | 3            |            3681 |             0.973 |
-| Genome11.0 |    1186 | 3            |            1151 |             0.970 |
-| Genome6.0  |     356 | 8            |              81 |             0.228 |
-| Genome17.0 |     594 | 2            |             253 |             0.426 |
-| Genome22.0 |       8 | 3            |               7 |             0.875 |
+| Genome15.0 |   14190 | 7            |            4741 |             0.334 |
+| Genome3.0  |    5886 | 5            |            1216 |             0.207 |
+| Genome2.0  |     538 | 3            |             217 |             0.403 |
+| Genome12.0 |    3782 | 3            |            3671 |             0.971 |
+| Genome11.0 |    1186 | 3            |            1152 |             0.971 |
+| Genome6.0  |     356 | 2            |              77 |             0.216 |
+| Genome17.0 |     594 | 6            |             173 |             0.291 |
+| Genome22.0 |       8 | 3            |               6 |             0.750 |
 | Genome23.0 |      80 | 3            |              80 |             1.000 |
-| Genome4.0  |      44 | 5            |              10 |             0.227 |
+| Genome4.0  |      44 | 2            |              17 |             0.386 |
 
 ``` r
 
@@ -268,7 +268,7 @@ knitr::kable(as.data.frame(eval.CB$overall), digits = 3)
 
 | n_reads | n_bins | n_origins | weighted_purity | weighted_recovery | adjusted_rand_index |
 |---:|---:|---:|---:|---:|---:|
-| 26664 | 10 | 10 | 0.645 | 0.404 | 0.1 |
+| 26664 | 10 | 10 | 0.623 | 0.426 | 0.117 |
 
 ## Hierarchical (2-step ABxCB) binning example
 
@@ -366,7 +366,7 @@ utils::sessionInfo()
 #> other attached packages:
 #>  [1] Biostrings_2.80.2   Seqinfo_1.2.0       XVector_0.52.0     
 #>  [4] IRanges_2.46.0      S4Vectors_0.50.3    BiocGenerics_0.58.1
-#>  [7] generics_0.1.4      ggplot2_4.0.4       metabinR_2.3.1     
+#>  [7] generics_0.1.4      ggplot2_4.0.4       metabinR_2.3.2     
 #> [10] BiocStyle_2.40.0   
 #> 
 #> loaded via a namespace (and not attached):

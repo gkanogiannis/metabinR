@@ -13,13 +13,13 @@ Source:
 Gkanogiannis A (2026). *metabinR: Abundance and Compositional Based
 Binning of Metagenomes*.
 [doi:10.18129/B9.bioc.metabinR](https://doi.org/10.18129/B9.bioc.metabinR).
-R package version 2.3.1, <https://bioconductor.org/packages/metabinR>.
+R package version 2.3.2, <https://bioconductor.org/packages/metabinR>.
 
     @Manual{,
       title = {metabinR: Abundance and Compositional Based Binning of Metagenomes},
       author = {Anestis Gkanogiannis},
       year = {2026},
-      note = {R package version 2.3.1},
+      note = {R package version 2.3.2},
       doi = {10.18129/B9.bioc.metabinR},
       url = {https://bioconductor.org/packages/metabinR},
     }
